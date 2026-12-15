@@ -1,0 +1,12 @@
+service emservice /vendor/bin/emservice
+    class none
+    user system
+    group system
+    disabled
+    oneshot
+
+on post-fs-data
+    # start emservice
+
+on property:init.svc.zygote=restarting
+    # restart emservice

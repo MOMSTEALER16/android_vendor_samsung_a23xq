@@ -1,0 +1,4 @@
+# Key layout for Qualcomm PMIC Power-on (qpnp_pon)
+key 116   POWER             WAKE
+key 114   VOLUME_DOWN       WAKE
+key 115   VOLUME_UP         WAKE

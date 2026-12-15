@@ -1,0 +1,10 @@
+service cass /vendor/bin/cass
+    class none
+    user system
+    group radio wakelock system
+    capabilities BLOCK_SUSPEND
+    disabled
+    oneshot
+
+on post-fs-data
+    # start cass

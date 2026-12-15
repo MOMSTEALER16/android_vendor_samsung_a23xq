@@ -1,0 +1,21 @@
+# VaultKeeper
+service vaultkeeper /vendor/bin/vaultkeeperd
+    class none
+    user system
+    group system
+    disabled
+    oneshot
+
+service vaultkeeper_hal /vendor/bin/vendor.samsung.hardware.security.vaultkeeper@2.0-service
+    interface vendor.samsung.hardware.security.vaultkeeper@2.0::ISehVaultKeeper default
+    class hal
+    user system
+    group system
+    disabled
+    oneshot
+
+on late-fs
+    # vaultkeeper disabled on unlocked bootloader (Knox 0x1) so BT bonding keys stay unencrypted
+    mkdir /dev/socket/vaultkeeper 0770 system system
+    # start vaultkeeper
+    # start vaultkeeper_hal

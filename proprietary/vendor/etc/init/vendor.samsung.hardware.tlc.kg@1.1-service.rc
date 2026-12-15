@@ -1,0 +1,9 @@
+service kgtaserv /vendor/bin/hw/vendor.samsung.hardware.tlc.kg@1.1-service
+    # Disabled lazy interface: tz_kg TA fails on unlocked bootloader and blocks OemUnlockPreferenceController
+    # interface vendor.samsung.hardware.tlc.kg@1.0::ISehKg default
+    # interface vendor.samsung.hardware.tlc.kg@1.1::ISehKg default
+    class hal
+    user system
+    group system
+    oneshot
+    disabled
